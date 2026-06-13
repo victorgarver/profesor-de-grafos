@@ -1,5 +1,6 @@
 from pathlib import Path
 import chromadb
+import fitz  # pymupdf
 import numpy as np
 from sentence_transformers import SentenceTransformer
 
@@ -13,7 +14,7 @@ model = SentenceTransformer(EMBEDDING_MODEL)
 
 # Configuración ChromaDB local
 client = chromadb.PersistentClient(path=str(DB_DIR))
-collection = client.get_or_create_collection(name="fundamentos_c", metadata={"hnsw:space": "cosine"})
+collection = client.get_or_create_collection(name="grafos", metadata={"hnsw:space": "cosine"})
 
 def chunk_text(text: str, chunk_size: int = 1500, overlap: int = 200) -> list[str]:
     chunks = []
@@ -24,13 +25,17 @@ def chunk_text(text: str, chunk_size: int = 1500, overlap: int = 200) -> list[st
         start += chunk_size - overlap
     return chunks
 
-def ingest_documents():
-    txt_files = list(DOCS_DIR.glob("*.txt"))
-    print(f"Encontrados {len(txt_files)} documentos")
+def read_pdf(filepath: Path) -> str:
+    doc = fitz.open(filepath)
+    return "\n".join(str(page.get_text("text")) for page in doc)
 
-    for filepath in txt_files:
+def ingest_documents():
+    pdf_files = list(DOCS_DIR.glob("*.pdf"))
+    print(f"Encontrados {len(pdf_files)} documentos")
+
+    for filepath in pdf_files:
         print(f"Procesando: {filepath.name}")
-        text = filepath.read_text(encoding="utf-8")
+        text = read_pdf(filepath)
         chunks = chunk_text(text)
 
         embeddings = model.encode(chunks, convert_to_numpy=True, show_progress_bar=False)

@@ -18,8 +18,8 @@ with st.expander("📖 Comandos disponibles"):
     st.markdown("""
     - **Sin comando** — pregunta teórica sobre los apuntes
     - **/guiado** — el agente te guía paso a paso sin darte la solución
-    - **/solución** — genera pseudocódigo + código C completo
-    - **/corregir** — pega tu código y el agente lo revisa
+    - **/solucion** — genera la solución completa del ejercicio
+    - **/corregir** — pega tu solución y el agente lo revisa
     """)
 
 if "messages" not in st.session_state:

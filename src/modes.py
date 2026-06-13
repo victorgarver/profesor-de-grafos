@@ -18,7 +18,7 @@ def detect_mode(query: str) -> tuple[str, str]:
 
 def _system_prompt() -> str:
     return (
-        "Eres un profesor experto en programación en C.\n"
+        "Eres un profesor experto en grafos y complejidad computacional.\n"
         "IMPORTANTE: Usa ÚNICAMENTE el contenido de los apuntes proporcionados.\n"
         "No añadas conocimiento propio. Si algo no está en los apuntes, dilo explícitamente."
     )
@@ -39,9 +39,9 @@ def _user_content(mode: str, query: str, context: str) -> str:
             base
             + f"Resuelve este ejercicio: {query}\n\n"
             "Proporciona:\n"
-            "1. Pseudocódigo siguiendo el estilo de los apuntes\n"
-            "2. Código en C siguiendo el estilo de los apuntes\n\n"
-            "Usa solo construcciones y funciones que aparezcan en los apuntes."
+            "1. Solución completa según los apuntes\n"
+            "2. Indica qué apunte respalda cada paso de la solución\n"
+            "Usa solo soluciones que aparezcan en los apuntes."
         )
     if mode == "corregir":
         return (
