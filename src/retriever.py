@@ -22,7 +22,7 @@ def _get_collection():
     global _collection
     if _collection is None:
         client = chromadb.PersistentClient(path=str(DB_DIR))
-        _collection = client.get_collection(name="fundamentos_c")
+        _collection = client.get_collection(name="grafos")
     return _collection
 
 
